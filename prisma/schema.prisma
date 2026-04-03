@@ -22,7 +22,7 @@ model users {
 
 model daily_usage_events { 
   id Int @id @default(autoincrement()) 
-  user_id Int 
+  user_id Int // shouldn't this be a foreign key to users table?
   date_key String @db.VarChar(10) // "YYYY-MM-DD" 
   request_id String @db.VarChar(64) 
   status String @db.VarChar(16) // "reserved" | "committed" 

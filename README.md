@@ -7,6 +7,7 @@ npm install
 
 # make sure postgres is running and .env has correct DATABASE_URL
 npm run db:init
+npm run db:seed
 ```
 
 ## Start
