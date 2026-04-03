@@ -1,3 +1,4 @@
+import { authenticate } from "@/lib/auth";
 import { ApiError, ApiErrorDto, errorMiddleware } from "@/lib/error";
 import { planLimits } from "@/lib/plan";
 import prisma, { UsersPlanTier } from "@/lib/prisma";
@@ -7,12 +8,12 @@ import { add, startOfDay } from "date-fns";
 import type { NextApiRequest, NextApiResponse } from "next";
 import * as z from "zod";
 
-type Period = {
+export type Period = {
   from: string; // "2026-03-27"
   to: string; // "2026-03-27"
 };
 
-type Datum = {
+export type UsageStatsDayData = {
   date: string; // "2026-03-27"
   committed: number;
   reserved: number;
@@ -20,11 +21,11 @@ type Datum = {
   utilization: number;
 };
 
-type Data = {
+export type UsageStatsResponse = {
   plan: UsersPlanTier;
   daily_limit: number;
   period: Period;
-  days: Datum[];
+  days: UsageStatsDayData[];
   summary: {
     total_committed: number;
     avg_daily: number;
@@ -126,11 +127,14 @@ function calculateStats({
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<Data | ApiErrorDto>,
+  res: NextApiResponse<UsageStatsResponse | ApiErrorDto>,
 ) {
   try {
+    if (req.method !== 'GET') throw new ApiError(405, "Method Not Allowed");
+
+    const { userId } = await authenticate(req);
+
     const query = Query.parse(req.query);
-    const userId = 1; // TODO: grab auth user id
 
     const user = await prisma.users.findUnique({
       where: { id: userId },
