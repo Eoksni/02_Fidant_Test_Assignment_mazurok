@@ -5,3 +5,5 @@ export const planLimits = {
   pro: 100,
   executive: 500,
 } satisfies Record<UsersPlanTier, number>;
+
+export const reserveExpirationMinutes = 15;
