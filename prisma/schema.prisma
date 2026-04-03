@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model users { 
+  id Int @id @default(autoincrement()) 
+  email String @unique 
+  name String? 
+  plan_tier String @default("starter") @db.VarChar(16) // Лимиты по тарифам: { starter: 30, pro: 100, executive: 500 }
+  created_at DateTime @default(now())
+}
+
+model daily_usage_events { 
+  id Int @id @default(autoincrement()) 
+  user_id Int 
+  date_key String @db.VarChar(10) // "YYYY-MM-DD" 
+  request_id String @db.VarChar(64) 
+  status String @db.VarChar(16) // "reserved" | "committed" 
+  reserved_at DateTime @default(now()) 
+  committed_at DateTime? 
+  created_at DateTime @default(now())
+}
