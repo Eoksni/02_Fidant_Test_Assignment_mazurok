@@ -1,36 +1,44 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import * as z from "zod";
 
-export type ValidationError = {
+export class ApiError extends Error {
+  statusCode: number;
+
+  constructor(statusCode: number = 500, message = "ApiError") {
+    super(message);
+    this.statusCode = statusCode;
+  }
+}
+
+export type ValidationErrorDto = {
   message: string;
   issues: z.core.$ZodIssue[];
 };
 
-export type UnexpectedError = {
-  message: "Unexpected error";
-  error: unknown;
+export type ErrorDto = {
+  message: string;
 };
 
-export type AppError = ValidationError | UnexpectedError;
+export type ApiErrorDto = ValidationErrorDto | ErrorDto;
 
 export function errorMiddleware(
   err: unknown,
   req: NextApiRequest,
-  res: NextApiResponse<AppError>,
+  res: NextApiResponse<ApiErrorDto>,
 ) {
+  if (err instanceof ApiError) {
+    return res.status(err.statusCode).json({
+      message: err.message,
+    } satisfies ApiErrorDto);
+  }
   if (err instanceof z.ZodError) {
-    return res
-      .status(400)
-      .json({
-        message: "Validation error",
-        issues: err.issues,
-      } satisfies ValidationError);
+    return res.status(400).json({
+      message: "Validation error",
+      issues: err.issues,
+    } satisfies ValidationErrorDto);
   }
   console.error(err);
-  return res
-    .status(500)
-    .json({
-      message: "Unexpected error",
-      error: err,
-    } satisfies UnexpectedError);
+  return res.status(500).json({
+    message: "Unexpected error",
+  } satisfies ErrorDto);
 }

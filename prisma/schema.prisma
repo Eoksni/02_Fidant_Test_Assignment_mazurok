@@ -16,7 +16,7 @@ model users {
   id Int @id @default(autoincrement()) 
   email String @unique 
   name String? 
-  plan_tier String @default("starter") @db.VarChar(16) // Лимиты по тарифам: { starter: 30, pro: 100, executive: 500 }
+  plan_tier String @default("starter") @db.VarChar(16)
   created_at DateTime @default(now())
 }
 
