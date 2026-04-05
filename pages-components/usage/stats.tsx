@@ -39,7 +39,7 @@ export default function UsageStats() {
               </div>
               <div>
                 Average committed per day:{" "}
-                <span className="font-bold">{data.summary.avg_daily}</span>
+                <span className="font-bold">{data.summary.avg_daily.toFixed(2)}</span>
               </div>
               <div>
                 Peak day:{" "}
