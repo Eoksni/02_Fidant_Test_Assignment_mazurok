@@ -83,24 +83,24 @@ function generateDailyUsageEventsData({
 
 export async function main() {
   const dates = [
-    new Date("2026-02-03"),
-    add(new Date(), { days: -2}),
-    new Date("2000-01-01"),
+    add(new Date(), { days: -3 }),
+    add(new Date(), { days: -10 }),
+    add(new Date(), { days: -30 }),
   ];
 
   let dateIndex = 0;
   for (const u of userData) {
     const user = await prisma.users.create({ data: u });
-    dateIndex = (dateIndex + 1) % dates.length; // cycle through dates
     const dailyUsageEventsData = generateDailyUsageEventsData({
       userId: user.id,
       date: dates[dateIndex],
-      days: randomInt(1, 15),
+      days: randomInt(7, 15),
       eventsPerDay: randomInt(5, 20),
     });
     for (const d of dailyUsageEventsData) {
       await prisma.daily_usage_events.create({ data: d });
     }
+    dateIndex = (dateIndex + 1) % dates.length; // cycle through dates
   }
 }
 
