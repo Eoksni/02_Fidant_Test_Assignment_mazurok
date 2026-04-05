@@ -6,9 +6,16 @@
 npm install
 
 # make sure postgres is running and .env has correct DATABASE_URL
+npm run db:generate
 npm run db:init
 npm run db:seed
 ```
+
+## Create a migration
+
+- Apply changes to `schema.prisma`
+- Run `npx prisma migrate dev --name <migration_name>`
+- Run `npm run db:generate`
 
 ## Start
 
@@ -62,4 +69,10 @@ user:
 admin@example.com
 password:
 admin123
+```
+
+## prisma studio
+
+```sh
+npx prisma studio
 ```

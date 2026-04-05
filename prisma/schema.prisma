@@ -30,3 +30,13 @@ model daily_usage_events {
   committed_at DateTime? 
   created_at DateTime @default(now())
 }
+
+model daily_usage_cache {
+  id Int @id @default(autoincrement())
+  date_key String @db.VarChar(10) // "YYYY-MM-DD" 
+  start_of_day DateTime 
+  user_id Int
+  committed Int
+  reserved Int
+  created_at DateTime @default(now())
+}
