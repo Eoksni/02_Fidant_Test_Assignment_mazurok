@@ -88,10 +88,8 @@ function calculateStats({
 
   // calculate currentStreak
   let currentStreak = 0;
-  let dateIter = currentDate;
   for (let i = daysData.length - 1; i >= 0; --i) {
-    if (daysData[i].date !== formatDate(dateIter)) break;
-    dateIter = add(dateIter, { days: -1 });
+    if (daysData[i].committed === 0) break;
     currentStreak += 1;
   }
 
