@@ -2,6 +2,8 @@
 
 ## Set up
 
+Copy `.env.example` to `.env` and update values in it according to your setup.
+
 ```sh
 npm install
 
