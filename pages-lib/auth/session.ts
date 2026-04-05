@@ -13,6 +13,7 @@ async function login(url: string, { arg }: { arg: { email: string } }) {
   });
   if (!response.ok) {
     const body: ApiErrorDto = await response.json();
+    console.error(body);
     throw new Error(body.message);
   }
   return true;

@@ -1,3 +1,4 @@
+import type { ApiErrorDto } from "@/lib/error";
 import type { UsageStatsResponse } from "@/pages/api/usage/stats";
 import { withQueryParams } from "@/shared/utils";
 import useSWR, { preload } from "swr";
@@ -9,6 +10,12 @@ const fetcher = async ([url, days]: [
   number | undefined,
 ]): Promise<UsageStatsResponse> => {
   const response = await fetch(withQueryParams(url, { days }));
+  if (!response.ok) {
+    const body: ApiErrorDto = await response.json();
+    console.error(body);
+    throw new Error(body.message);
+  }
+
   const body: UsageStatsResponse = await response.json();
   return body;
 };
