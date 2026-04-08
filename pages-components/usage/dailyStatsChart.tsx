@@ -28,17 +28,8 @@ ChartJS.register(
   annotationPlugin,
 );
 
-export const options = {
-  responsive: true,
-  plugins: {
-    legend: {
-      position: "top" as const,
-    },
-  },
-};
-
 function formatPeriod(period: Period): string {
-  return `From ${period.from} to ${period.to}`;
+  return `${period.from} – ${period.to}`;
 }
 
 export default function DailyStatsChart({
@@ -60,14 +51,17 @@ export default function DailyStatsChart({
 
   const averageAnnotation = {
     type: "line" as const,
-    borderColor: "black",
+    borderColor: "rgba(148, 163, 184, 0.6)",
     borderDash: [6, 6],
-    borderDashOffset: 0,
-    borderWidth: 3,
+    borderWidth: 2,
     label: {
       display: true,
-      content: () => "Average: " + average.toFixed(2),
+      content: () => "Avg: " + average.toFixed(2),
       position: "end" as const,
+      backgroundColor: "rgba(15, 23, 42, 0.9)",
+      color: "#94a3b8",
+      font: { size: 11 },
+      padding: 4,
     },
     scaleID: "y",
     value: average,
@@ -78,8 +72,11 @@ export default function DailyStatsChart({
     xValue: peakDay.date,
     yValue: peakDay.count,
     position: "start" as const,
-    backgroundColor: "rgba(245,245,245)",
-    content: [`Peak day!`, `${peakDay.count} events committed`],
+    backgroundColor: "rgba(15, 23, 42, 0.9)",
+    color: "#f59e0b",
+    content: ["Peak!", `${peakDay.count}`],
+    font: { size: 11 },
+    padding: 4,
   };
 
   const options = {
@@ -87,6 +84,20 @@ export default function DailyStatsChart({
     plugins: {
       legend: {
         position: "top" as const,
+        labels: {
+          color: "#94a3b8",
+          font: { size: 12 },
+          boxWidth: 12,
+          boxHeight: 12,
+        },
+      },
+      tooltip: {
+        backgroundColor: "#1e293b",
+        titleColor: "#e2e8f0",
+        bodyColor: "#94a3b8",
+        borderColor: "#334155",
+        borderWidth: 1,
+        padding: 10,
       },
       annotation: {
         annotations: {
@@ -95,14 +106,31 @@ export default function DailyStatsChart({
         },
       },
     },
+    scales: {
+      x: {
+        ticks: { color: "#64748b", font: { size: 11 } },
+        grid: { color: "rgba(51, 65, 85, 0.4)" },
+        border: { color: "rgba(51, 65, 85, 0.4)" },
+      },
+      y: {
+        ticks: { color: "#64748b", font: { size: 11 } },
+        grid: { color: "rgba(51, 65, 85, 0.4)" },
+        border: { color: "rgba(51, 65, 85, 0.4)" },
+      },
+    },
   };
 
   const data = {
     labels,
     datasets: [
       {
+        type: "bar" as const,
         label: formatPeriod(period),
         data: values,
+        backgroundColor: "rgba(99, 102, 241, 0.7)",
+        hoverBackgroundColor: "rgba(129, 140, 248, 0.9)",
+        borderColor: "rgba(99, 102, 241, 0)",
+        borderRadius: 4,
       },
     ],
   };
